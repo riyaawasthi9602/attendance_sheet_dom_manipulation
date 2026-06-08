@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Attendance System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f2f2;
+
+      /* CENTER COMPLETE BOX */
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      min-height:100vh;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      background:white;
+      padding:30px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:42px;
+    }
+
+    .top-section{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    .top-section input{
+      flex:1;
+      padding:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:18px;
+    }
+
+    button{
+      border:none;
+      padding:15px 20px;
+      border-radius:5px;
+      cursor:pointer;
+      color:white;
+      font-size:16px;
+    }
+
+    .add-btn{
+      background:#28a745;
+    }
+
+    .save-btn{
+      background:#007bff;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+
+      /* TABLE CENTER */
+      margin:auto;
+      text-align:center;
+    }
+
+    th{
+      background:#333;
+      color:white;
+      padding:18px;
+      font-size:20px;
+    }
+
+    td{
+      padding:20px;
+      border:1px solid #ddd;
+      font-size:20px;
+    }
+
+    .present{
+      color:green;
+      font-weight:bold;
+    }
+
+    .absent{
+      color:red;
+      font-weight:bold;
+    }
+
+    .toggle-btn{
+      background:#eaeaea;
+      color:black;
+    }
+
+    .delete-btn{
+      background:#dc3545;
+    }
+
+    .summary{
+      margin-top:25px;
+      background:#f7f7f7;
+      padding:25px;
+
+      display:flex;
+      justify-content:space-between;
+
+      font-size:28px;
+      font-weight:bold;
+      border-radius:8px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Student Attendance System</h1>
+
+    <div class="top-section">
+      <input type="text" id="studentName" placeholder="Enter Student Name">
+
+      <button class="add-btn" onclick="addStudent()">
+        Add Student
+      </button>
+
+      <button class="save-btn">
+        Save Attendance
+      </button>
+    </div>
+
+    <table id="attendanceTable">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Status</th>
+          <th>Attendance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="tableBody">
+
+        <tr>
+          <td>1</td>
+          <td>Anurag Kumar</td>
+          <td class="present">Present</td>
+
+          <td>
+            <button class="toggle-btn" onclick="toggleAttendance(this)">
+              Mark Absent
+            </button>
+          </td>
+
+          <td>
+            <button class="delete-btn" onclick="deleteStudent(this)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Simran Sharma</td>
+          <td class="absent">Absent</td>
+
+          <td>
+            <button class="toggle-btn" onclick="toggleAttendance(this)">
+              Mark Present
+            </button>
+          </td>
+
+          <td>
+            <button class="delete-btn" onclick="deleteStudent(this)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <span>Total Students: <span id="total">2</span></span>
+      <span>Present: <span id="presentCount">1</span></span>
+      <span>Absent: <span id="absentCount">1</span></span>
+    </div>
+
+  </div>
+
+  <script>
+
+    let studentId = 3;
+
+    function addStudent(){
+
+      let name = document.getElementById("studentName").value;
+
+      if(name === ""){
+        alert("Please enter student name");
+        return;
+      }
+
+      let tableBody = document.getElementById("tableBody");
+
+      let row = `
+        <tr>
+
+          <td>${studentId}</td>
+
+          <td>${name}</td>
+
+          <td class="present">Present</td>
+
+          <td>
+            <button class="toggle-btn" onclick="toggleAttendance(this)">
+              Mark Absent
+            </button>
+          </td>
+
+          <td>
+            <button class="delete-btn" onclick="deleteStudent(this)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+      `;
+
+      tableBody.innerHTML += row;
+
+      studentId++;
+
+      document.getElementById("studentName").value = "";
+
+      updateSummary();
+    }
+
+
+    function toggleAttendance(button){
+
+      let row = button.parentElement.parentElement;
+
+      let statusCell = row.cells[2];
+
+      if(statusCell.innerText === "Present"){
+
+        statusCell.innerText = "Absent";
+
+        statusCell.className = "absent";
+
+        button.innerText = "Mark Present";
+
+      }
+
+      else{
+
+        statusCell.innerText = "Present";
+
+        statusCell.className = "present";
+
+        button.innerText = "Mark Absent";
+
+      }
+
+      updateSummary();
+    }
+
+
+    function deleteStudent(button){
+
+      let row = button.parentElement.parentElement;
+
+      row.remove();
+
+      updateSummary();
+    }
+
+
+    function updateSummary(){
+
+      let rows = document.querySelectorAll("#tableBody tr");
+
+      let total = rows.length;
+
+      let present = 0;
+
+      let absent = 0;
+
+      rows.forEach(row => {
+
+        let status = row.cells[2].innerText;
+
+        if(status === "Present"){
+          present++;
+        }
+        else{
+          absent++;
+        }
+
+      });
+
+      document.getElementById("total").innerText = total;
+
+      document.getElementById("presentCount").innerText = present;
+
+      document.getElementById("absentCount").innerText = absent;
+    }
+
+  </script>
+
+</body>
+</html>
